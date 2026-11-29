@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每月分享 · 服装开发参考站</title>
+<style>
+:root{font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:#27382e;background:#f7f6f2;--muted:#657568;--line:#dedfd5;--green:#304a37}
+*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #526d45;outline-offset:3px}
+.layout{min-height:100vh;display:grid;grid-template-columns:270px minmax(0,1fr)}aside{background:#eef0e7;border-right:1px solid var(--line);padding:26px 20px;position:sticky;top:0;align-self:start;height:100vh;overflow:auto}.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:750;white-space:nowrap}.mark{display:grid;place-items:center;background:var(--green);color:#fff;width:35px;height:35px;border-radius:8px}.sidebar-title{font-weight:700;margin:36px 0 10px}.month summary{cursor:pointer;padding:8px 10px;font-size:15px;font-weight:650}.month+.month{margin-top:3px}.month button{display:block;text-align:left;width:calc(100% - 20px);margin:2px 0 2px 20px;padding:8px 12px;border:0;background:transparent;border-radius:8px;color:#47594a}.month button:hover,.month button[aria-current=page]{background:#dbe4d1;color:#23382a}.month button[aria-current=page]{font-weight:700}
+main{width:100%;max-width:1450px;padding:0 clamp(20px,5vw,82px) 42px;margin:auto;align-self:start}.top,.head,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top{justify-content:space-between;min-height:67px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px}.head{justify-content:space-between;margin:25px 0 20px}.heading-line{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.contact-link{color:var(--green);font-size:15px;font-weight:650;text-underline-offset:4px}.contact-dialog{width:min(370px,90vw);padding:24px}.contact-dialog h2{margin:0 0 10px}.contact-dialog a{color:var(--green)}.contact-dialog form{margin-top:16px}.head h1{font-size:clamp(27px,4vw,43px);line-height:1.24;margin:0;letter-spacing:-.04em}.month-label{margin:0 0 5px;color:var(--muted);font-size:14px}.button{border:1px solid #c9d0c2;border-radius:8px;background:white;padding:7px 12px;white-space:nowrap}.button:hover{border-color:#617657}.primary{background:var(--green);color:white;border-color:var(--green)}.add-month{margin:18px 0 0;display:grid;gap:6px}.add-month input,.description{border:1px solid #c9d0c2;border-radius:8px;background:#fff;padding:7px 9px;width:100%}
+.entries{display:grid;gap:15px}.card,.empty,.export-panel{border:1px solid var(--line);background:white;border-radius:13px;padding:clamp(15px,3vw,27px)}.empty{color:var(--muted)}.card-head{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:12px}.title{font-weight:700;border:1px solid #c9d0c2;border-radius:8px;background:#fff;padding:7px 9px;min-width:0;width:100%}.media{display:grid;grid-template-columns:repeat(2,minmax(0,190px));gap:12px}.slot{min-width:0;margin:0}.slot figcaption{font-weight:650;font-size:14px;margin-bottom:5px}.slot img,.placeholder{aspect-ratio:1;width:100%;object-fit:contain;display:grid;place-items:center;background:#f5f6f1;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:13px}.slot img{cursor:zoom-in}.upload{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}.upload input{width:100%;font-size:12px}.paste-target{border-radius:8px;caret-color:transparent;cursor:pointer}.paste-target:focus{outline:2px solid #526d45;outline-offset:2px}.paste-target img{cursor:pointer}.paste-button{font-size:13px;padding:5px 8px}.link-button{background:none;border:0;padding:0;color:#72554c;text-decoration:underline;font-size:13px}.description{display:block;min-height:74px;resize:vertical;margin-top:13px}.note{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0}.card h2,.export-panel h2{font-size:18px;margin:0 0 10px}.export-panel{margin-top:20px}.export-panel p{color:var(--muted);margin:0 0 12px}.status{min-height:22px;color:var(--muted);font-size:13px;margin:10px 0 0}.error{color:#922c22}.hidden,[hidden]{display:none!important}footer{border-top:1px solid var(--line);margin-top:30px;padding-top:12px;font-size:13px;color:var(--muted)}
+dialog{border:0;border-radius:12px;padding:12px;background:#fff;max-width:94vw;max-height:94vh}dialog::backdrop{background:#17231bd0}dialog img{display:block;max-width:87vw;max-height:78vh;object-fit:contain;margin:8px auto 0}
+@media(max-width:680px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 18px}.sidebar-title{margin:13px 0 4px}.add-month{display:flex;margin-top:10px}.add-month input{width:auto}.month[open]{padding-bottom:5px}.month button{display:inline-block;width:auto;margin:2px}.month summary{padding:4px}.top{min-height:48px}.head{margin:18px 0}.media{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fit-details{margin-top:18px;display:grid;gap:12px}.fit-details h3{font-size:15px;margin:0 0 6px}.size-scroll{overflow-x:auto}.size-table{width:100%;max-width:720px;border-collapse:collapse;font-size:14px}.size-table th,.size-table td{border:1px solid var(--line);padding:6px;text-align:left}.size-table th{background:#eef0e7;white-space:nowrap}.size-table td input{display:block;min-width:65px;width:100%}.fit-details input,.fit-details textarea{border:1px solid #c9d0c2;border-radius:6px;background:white;padding:5px 8px}.fit-field{display:grid;gap:5px;font-weight:650;max-width:720px}.fit-field textarea{resize:vertical;font-weight:400}.fit-details p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.size-add{margin-top:8px}
+.pattern-content{display:grid;grid-template-columns:minmax(0,392px) minmax(0,1fr);gap:24px;align-items:start}.pattern-direction{border-left:1px solid var(--line);padding-left:22px;display:grid;gap:8px}.pattern-direction h3{margin:0;font-size:17px}.pattern-direction label{display:grid;gap:3px;font-weight:650;font-size:14px}.pattern-direction textarea{width:100%;border:1px solid #c9d0c2;border-radius:7px;padding:6px 9px;resize:vertical;font-weight:400}.pattern-direction dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;font-size:15px}.pattern-direction dt{font-weight:700}.pattern-direction dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:920px){.pattern-content{grid-template-columns:1fr;gap:14px}.pattern-direction{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}}
+.fit-media{grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr));max-width:850px}.fit-image-add{margin-top:12px}@media(max-width:680px){.fit-media{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.style-fabric{display:grid;gap:4px;margin-top:8px;font-size:13px;font-weight:650}.style-fabric textarea{width:100%;resize:vertical;border:1px solid #c9d0c2;border-radius:7px;padding:6px 8px;background:#fff;font-weight:400}.style-fabric-note{margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.size-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}.size-controls button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}.size-controls select{font:inherit;color:inherit;margin-left:5px}.size-table .base-row{background:#eef0e7}.size-hint{font-size:13px;color:var(--muted);margin-bottom:8px!important}
+.records-pages{margin-bottom:12px}.records-pages span{color:var(--muted);font-size:14px}
+.visual-content{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;align-items:start}.visual-features{display:grid;gap:5px;font-size:14px;font-weight:650}.visual-features textarea{width:100%;min-height:160px;resize:vertical;border:1px solid #c9d0c2;border-radius:8px;background:#fff;padding:8px 10px;font-weight:400}.visual-features p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400}@media(max-width:560px){.visual-content{grid-template-columns:1fr}.visual-content .slot{max-width:190px}}
+.visual-notes{display:grid;gap:16px;min-width:0}.visual-notes .button{justify-self:start}.visual-notes h3{font:inherit;margin:0}
+</style>
+</head><body><div class="layout">
+<aside>
+  <div class="brand"><span class="mark" aria-hidden="true">衣</span>服装开发参考站</div>
+  <div class="sidebar-title">每月分享</div>
+  <nav id="months" aria-label="月份与分享分类"></nav>
+  <form id="month-form" class="add-month"><input aria-label="新增月份" id="new-month" type="month" min="2026-11" required=""><button class="button">新增月份</button></form>
+</aside>
+<main>
+  <div class="top"><span id="crumb">每月分享</span><div class="actions"><button id="toggle" class="button" type="button">浏览预览</button><button id="export-open" class="button" type="button">导出页面</button></div></div>
+  <div class="head"><div><p id="month-label" class="month-label"></p><div class="heading-line"><h1 id="heading"></h1><a class="contact-link" id="contact-open" href="#contact-dialog" aria-haspopup="dialog">我能开版</a></div></div><div id="edit-actions" class="actions"><button id="add" class="button" type="button">＋ 添加资料</button><button id="add-ten" class="button primary" type="button">一次添加 10 条</button><button id="batch" class="button" type="button">批量上传图片</button><input id="batch-files" type="file" multiple="" accept="image/png,image/jpeg,image/webp,image/gif" hidden=""></div></div>
+  <div id="records-pages" class="actions records-pages" hidden=""></div>
+  <section id="entries" class="entries" aria-label="月度分享资料"></section>
+  <p id="status" class="status" role="status"></p>
+  <section id="export-panel" class="export-panel" hidden="">
+    <h2>导出页面</h2><p>导出全部月份的资料。图片、款式和说明会随 HTML 一起保存。</p>
+    <div class="actions"><button id="export-reader" class="button primary" type="button">下载商家浏览版</button><button id="export-editor" class="button" type="button">下载可编辑副本</button></div>
+  </section>
+  <footer id="footer">服装开发参考站 / 每月分享</footer>
+</main>
+</div><dialog id="lightbox"><form method="dialog"><button class="button">关闭</button></form><img id="zoom" alt=""></dialog><dialog id="contact-dialog" class="contact-dialog" aria-labelledby="contact-heading"><h2 id="contact-heading">开版联系</h2><a href="tel:13248125595">周以灵 13248125595</a><form method="dialog"><button class="button">关闭</button></form></dialog><script id="fabric-seed" type="application/json">[]</script><script id="pattern-catalog" type="application/json">[]</script><script>const monthlyPublishRows = [];</script><script src="monthly-share-data-1.js"></script><script src="monthly-share-data-2.js"></script><script src="monthly-share-data-3.js"></script><script src="monthly-share-data-4.js"></script><script src="monthly-share-data-5.js"></script><script src="monthly-share-data-6.js"></script><script id="draft-data" type="application/json">{"months":{"2026-11":{"fit":[],"fabric":[],"pattern":[],"visual":[]}},"month":"2026-11","topic":"fit","novemberFabricLoaded":true,"id":"28acd002-6256-4119-88e7-ac73c6917875","mode":"reader"}</script><script>
+const start = '2026-11';
+const topics = {fit:'版型分享',fabric:'面料分享',pattern:'图案分享',visual:'视觉分享'};
+const el = id => document.getElementById(id);
+const embedded = JSON.parse(el('draft-data').textContent);
+for (const [month,topic,record] of monthlyPublishRows) embedded.months[month][topic].push(record);
+monthlyPublishRows.length = 0;
+const reader = embedded.mode === 'reader';
+const key = 'monthly-share-editor:' + (embedded.id || location.pathname);
+const exportMarker = '__MONTHLY_SHARE_EXPORT_DATA__';
+const template = document.documentElement.cloneNode(false);
+template.append(document.head.cloneNode(true));
+const exportBody = document.body.cloneNode(false);
+const exportDataScripts = new Set(['draft-data','fabric-seed','pattern-catalog']);
+for (const child of document.body.children) {
+  exportBody.append(child.cloneNode(!exportDataScripts.has(child.id)));
+}
+template.append(exportBody);
+template.querySelector('#draft-data').textContent = exportMarker;
+template.querySelector('#fabric-seed').textContent = '[]';
+let state = embedded;
+let editing = !reader;
+let saveTimer;
+let saving = false;
+let dirty = false;
+let pageIndex = 0;
+const pageSize = 10;
+let uploads = 0;
+function localDraft() {
+  try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+}
+function openDatabase() {
+  if (reader) return Promise.resolve(null);
+  return new Promise(resolve => {
+    try {
+      const request = indexedDB.open('monthly-share',1);
+      request.onupgradeneeded = () => request.result.createObjectStore('drafts');
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = request.onblocked = () => resolve(null);
+    } catch { resolve(null); }
+  });
+}
+const database = openDatabase();
+async function readDraft() {
+  const db = await database;
+  if (!db) return localDraft();
+  return new Promise(resolve => {
+    const request = db.transaction('drafts').objectStore('drafts').get(key);
+    request.onsuccess = () => resolve(request.result || localDraft());
+    request.onerror = () => resolve(localDraft());
+  });
+}
+function validMonth(value) {
+  return typeof value === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(value) && value >= start;
+}
+function monthName(value) {
+  const [year, month] = value.split('-');
+  return year + '年' + Number(month) + '月';
+}
+function migrate(draft) {
+  const result = {...draft, months:{[start]:{}}};
+  for (const [month, entries] of Object.entries(draft.months || {})) {
+    if (!entries || !validMonth(month)) continue;
+    const group = result.months[month] = {};
+    for (const topic of Object.keys(topics)) {
+      const old = entries[topic];
+      if (Array.isArray(old)) group[topic] = old;
+      else if (old && (old.heading || old.body || old.images?.length)) {
+        group[topic] = (old.images?.length ? old.images : [null]).map((image,index) => ({
+          title:index ? '' : old.heading || '', description:index ? '' : old.body || '',
+          image, style:null
+        }));
+      }
+    }
+  }
+  for (const group of Object.values(result.months)) {
+    for (const record of group.fit || []) {
+      if (!Object.hasOwn(record,'fitStyleMigrated')) {
+        record.style ||= record.image || null;
+        record.fitStyleMigrated = true;
+      }
+    }
+  }
+  if (!result.months[result.month]) result.month = start;
+  if (!Object.hasOwn(topics,result.topic)) result.topic = 'fit';
+  return result;
+}
+async function imageSignature(asset,whiteBackground = false) {
+  if (!asset?.src) return null;
+  try {
+    const image = new Image();
+    image.src = asset.src;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 32;
+    const context = canvas.getContext('2d');
+    if (whiteBackground) { context.fillStyle = '#fff'; context.fillRect(0,0,32,32); }
+    context.drawImage(image,0,0,32,32);
+    return context.getImageData(0,0,32,32).data;
+  } catch { return null; }
+}
+function imageDistance(a,b) {
+  if (!a || !b) return Infinity;
+  let distance = 0;
+  for (let i = 0; i < a.length; i += 4) {
+    for (let channel = 0; channel < 3; channel++) distance += Math.abs(a[i+channel] - b[i+channel]);
+  }
+  return distance / (32 * 32 * 3);
+}
+async function addNovemberFabric() {
+  if (state.novemberFabricLoaded) return false;
+  const seeds = JSON.parse(el('fabric-seed').textContent);
+  if (!seeds.length) return false;
+  const list = state.months[start].fabric ||= [];
+  const available = [...list];
+  const signatures = await Promise.all(seeds.map(seed => imageSignature(seed.style)));
+  const pairs = new Map();
+  for (const record of available) {
+    const exact = seeds.findIndex(seed => seed.style.name === record.style?.name || seed.style.src === record.style?.src);
+    if (exact >= 0 && !pairs.has(exact)) pairs.set(exact,record);
+  }
+  for (const record of available) {
+    if (!record.style || [...pairs.values()].includes(record)) continue;
+    const signature = await imageSignature(record.style);
+    const distance = signatures.map((candidate,index) => ({index,score:imageDistance(candidate,signature)})).sort((a,b) => a.score-b.score);
+    if (distance[0].score <= 4 && distance[1].score - distance[0].score > 0.65 && !pairs.has(distance[0].index)) {
+      pairs.set(distance[0].index,record);
+    }
+  }
+  const blanks = available.filter(record => !record.title && !record.description && !record.image && !record.style);
+  seeds.forEach((seed,index) => {
+    const record = pairs.get(index) || blanks.shift();
+    if (!record) { list.push(seed); return; }
+    record.title ||= seed.title;
+    record.description ||= seed.description;
+    record.image ||= seed.image;
+    record.style ||= seed.style;
+  });
+  state.novemberFabricLoaded = true;
+  return true;
+}
+const patternFields = ['关键词','元素重点','图案位置'];
+let patternCatalog;
+function patternOptions() {
+  return patternCatalog ||= JSON.parse(el('pattern-catalog').textContent).map(([code,values,images]) => ({
+    code, values, images:images.map(data => Uint8Array.from(atob(data),value => value.charCodeAt(0)))
+  }));
+}
+function comparePattern(sample,reference) {
+  let total = 0;
+  for (let i = 0, j = 0; i < sample.length; i += 4) {
+    for (let channel = 0; channel < 3; channel++) total += Math.abs(sample[i+channel]-reference[j++]);
+  }
+  return total / reference.length;
+}
+async function identifyPattern(record) {
+  const image = record.image;
+  if (!image || record.direction?.every(value => value.trim())) return false;
+  const options = patternOptions();
+  if (!options.length) return false;
+  const signature = await imageSignature(image,true);
+  if (!signature || record.image !== image) return false;
+  const match = options.map(option => ({
+    option, score:Math.min(...option.images.map(reference => comparePattern(signature,reference)))
+  })).sort((a,b) => a.score-b.score);
+  let selected = match[0].score <= 13 && match[1].score - match[0].score >= 0.6 ? match[0].option : null;
+  if (!selected) {
+    const number = /^(\d{3})(?:\(\d+\))?\.(?:png|jpe?g|webp)$/i.exec(image.name || '')?.[1];
+    selected = match.find(candidate => candidate.option.code === number && candidate.score <= 23)?.option;
+  }
+  if (!selected) return false;
+  record.direction = selected.values.map((value,index) => record.direction?.[index]?.trim() ? record.direction[index] : value);
+  return true;
+}
+async function fillExistingPatterns() {
+  let changed = false;
+  for (const month of Object.values(state.months)) {
+    for (const record of month.pattern || []) if (await identifyPattern(record)) changed = true;
+  }
+  return changed;
+}
+function patternDirection(record) {
+  const wrap = node('section','pattern-direction');
+  if (!editing && !record.direction?.some(value => value.trim())) return wrap;
+  wrap.append(node('h3','','延伸方向'));
+  const values = record.direction ||= ['','',''];
+  if (editing) {
+    patternFields.forEach((name,index) => {
+      const label = node('label','',name);
+      const input = node('textarea');
+      input.rows = 1;
+      input.value = values[index] || '';
+      input.oninput = () => { (record.direction ||= ['','',''])[index] = input.value; save(); };
+      label.append(input);
+      wrap.append(label);
+    });
+  } else {
+    const list = node('dl');
+    patternFields.forEach((name,index) => {
+      if (values[index]?.trim()) list.append(node('dt','',name),node('dd','',values[index]));
+    });
+    wrap.append(list);
+  }
+  return wrap;
+}
+function status(message, error = false) {
+  el('status').textContent = message;
+  el('status').classList.toggle('error',error);
+}
+function save() {
+  if (reader) return;
+  dirty = true;
+  status('正在保存…');
+  if (!saving && !saveTimer) saveTimer = setTimeout(flushDraft,450);
+}
+async function flushDraft() {
+  clearTimeout(saveTimer);
+  saveTimer = undefined;
+  if (!dirty || saving) return;
+  saving = true;
+  dirty = false;
+  try {
+    const db = await database;
+    if (!db) localStorage.setItem(key,JSON.stringify(state));
+    else await new Promise((resolve,reject) => {
+      const tx = db.transaction('drafts','readwrite');
+      tx.oncomplete = resolve;
+      tx.onabort = tx.onerror = () => reject(tx.error);
+      tx.objectStore('drafts').put(state,key);
+    });
+    if (!dirty) status('已保存到当前浏览器');
+  } catch {
+    status('浏览器暂存失败，请导出可编辑副本。',true);
+  } finally {
+    saving = false;
+    if (dirty && !saveTimer) saveTimer = setTimeout(flushDraft,450);
+  }
+}
+document.addEventListener('visibilitychange',() => {
+  if (document.visibilityState === 'hidden') flushDraft();
+});
+window.addEventListener('pagehide',flushDraft);
+function records() {
+  return state.months[state.month][state.topic] ||= [];
+}
+function node(tag, className, label) {
+  const item = document.createElement(tag);
+  if (className) item.className = className;
+  if (label) item.textContent = label;
+  return item;
+}
+function button(label, className, action) {
+  const item = node('button',className,label);
+  item.type = 'button';
+  item.onclick = action;
+  return item;
+}
+function showImage(asset,label) {
+  el('zoom').src = asset.src;
+  el('zoom').alt = label;
+  el('lightbox').showModal();
+}
+el('lightbox').addEventListener('close',() => el('zoom').removeAttribute('src'));
+function readImage(file) {
+  return new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reader.onabort = reject;
+    reader.readAsDataURL(file);
+  });
+}
+function mediaSlot(record,field,label) {
+  const slot = node('figure','slot');
+  if (typeof field === 'number') slot.dataset.styleIndex = field;
+  const isPattern = state.topic === 'pattern';
+  const isVisual = state.topic === 'visual';
+  slot.append(node('figcaption','',label));
+  const target = editing ? node('div','paste-target') : slot;
+  if (editing) {
+    target.contentEditable = 'true';
+    target.setAttribute('role','textbox');
+    target.setAttribute('aria-label','粘贴' + label);
+    target.onbeforeinput = event => event.preventDefault();
+    target.ondrop = event => event.preventDefault();
+    slot.append(target);
+  }
+  const media = typeof field === 'number' ? record.styles : record;
+  const asset = media[field];
+  if (asset && /^data:image\/(png|jpeg|webp|gif);base64,/i.test(asset.src)) {
+    const img = node('img');
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.src = asset.src;
+    img.alt = label;
+    img.draggable = false;
+    if (!editing) {
+      img.tabIndex = 0;
+      img.onclick = () => showImage(asset,label);
+      img.onkeydown = event => { if (event.key === 'Enter') showImage(asset,label); };
+    }
+    target.append(img);
+  } else {
+    target.append(node('div','placeholder', editing ? '点击此处后按 Ctrl+V / ⌘V' : '暂无' + label));
+  }
+  if (editing) {
+    const upload = node('div','upload');
+    const picker = node('input');
+    picker.type = 'file';
+    picker.accept = 'image/png,image/jpeg,image/webp,image/gif';
+    picker.setAttribute('aria-label','上传' + label);
+    const attach = async file => {
+      if (!file || picker.disabled) return;
+      if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) {
+        picker.value = '';
+        status('请选择 PNG、JPEG、WebP 或 GIF 图片。',true);
+        return;
+      }
+      picker.disabled = true;
+      target.setAttribute('aria-busy','true');
+      uploads++;
+      el('export-editor').disabled = el('export-reader').disabled = true;
+      try {
+        const src = await readImage(file);
+        media[field] = {src,name:file.name || label};
+        if (isPattern && field === 'image') {
+          const filled = await identifyPattern(record);
+          if (filled && slot.isConnected) slot.closest('article').querySelector('.pattern-direction')?.replaceWith(patternDirection(record));
+        }
+        if (isVisual && field === 'image' && await fillVisualReference(record) && slot.isConnected) {
+          slot.closest('.visual-content')?.replaceWith(visualContent(record));
+          save();
+          return;
+        }
+        save();
+        if (slot.isConnected) slot.replaceWith(mediaSlot(record,field,label));
+        else if (records().includes(record)) renderRecords();
+      } catch {
+        picker.disabled = false;
+        target.removeAttribute('aria-busy');
+        picker.value = '';
+        status('图片读取失败，请重新选择。',true);
+      } finally {
+        uploads--;
+        el('export-editor').disabled = el('export-reader').disabled = uploads > 0;
+      }
+    };
+    picker.onchange = () => attach(picker.files[0]);
+    const missingImage = () => status('剪贴板里没有可用图片。请直接复制图像或截图；如果复制的是文件，请用下方的上传入口。',true);
+    target.onpaste = event => {
+      event.preventDefault();
+      const clipboard = event.clipboardData;
+      const file = Array.from(clipboard?.files || []).find(item => item.type.startsWith('image/'))
+        || Array.from(clipboard?.items || []).find(item => item.kind === 'file' && item.type.startsWith('image/'))?.getAsFile();
+      if (file) { attach(file); return; }
+      const html = clipboard?.getData('text/html');
+      if (html) {
+        const fragment = node('template');
+        fragment.innerHTML = html;
+        const source = fragment.content.querySelector('img')?.getAttribute('src');
+        const data = /^data:(image\/(?:png|jpeg|webp|gif));base64,([a-z0-9+/=\s]+)$/i.exec(source || '');
+        if (data) {
+          try {
+            const bytes = Uint8Array.from(atob(data[2]), character => character.charCodeAt(0));
+            attach(new Blob([bytes],{type:data[1].toLowerCase()}));
+            return;
+          } catch {}
+        }
+      }
+      missingImage();
+    };
+    const pasteButton = button('从剪贴板粘贴','button paste-button',async () => {
+      try {
+        const items = await navigator.clipboard.read();
+        for (const item of items) {
+          const type = item.types.find(value => /^image\/(png|jpeg|webp|gif)$/.test(value));
+          if (type) { await attach(await item.getType(type)); return; }
+        }
+        missingImage();
+      } catch {
+        target.focus();
+        status('浏览器没有开放剪贴板读取权限，请在图片框内按 Ctrl+V / ⌘V。',true);
+      }
+    });
+    pasteButton.setAttribute('aria-label','从剪贴板粘贴' + label);
+    upload.append(pasteButton,picker);
+    if (asset) upload.append(button('查看大图','link-button',() => showImage(asset,label)));
+    if (asset) upload.append(button('移除','link-button',() => {
+      media[field] = null;
+      save();
+      if (typeof field === 'number') slot.remove();
+      else slot.replaceWith(mediaSlot(record,field,label));
+    }));
+    slot.append(upload);
+  }
+  if (typeof field === 'number' && asset?.src) {
+    const details = record.styleFabric?.[field] || '';
+    if (editing) {
+      const note = node('label','style-fabric','面料和特点');
+      const input = node('textarea');
+      input.rows = 2;
+      input.placeholder = '填写面料和特点';
+      input.setAttribute('aria-label',label + ' 面料和特点');
+      input.value = details;
+      input.oninput = () => { (record.styleFabric ||= {})[field] = input.value; save(); };
+      note.append(input);
+      slot.append(note);
+    } else if (details.trim()) {
+      const note = node('p','style-fabric-note');
+      note.append(node('strong','','面料和特点'),document.createElement('br'),document.createTextNode(details));
+      slot.append(note);
+    }
+  }
+  return slot;
+}
+const sizeColumns = ['尺码','衣长','胸围','肩宽','袖长'];
+// Each rule is the difference from the adjacent size toward the base size.
+const grading = {
+  standard: {
+    label:'标码', base:'M',
+    rows:[
+      ['XS',-2,-4,-1.5,-0.5,-1.2], ['S',-2,-4,-1.5,-0.5,-1.2],
+      ['M',0,0,0,0,0], ['L',2,5,1.8,0.6,1.2], ['XL',2,5,1.8,0.6,1.2], ['XXL',2,5,1.8,0.6,1.2]
+    ]
+  },
+  plus: {
+    label:'大码', base:'2XL',
+    rows:[
+      ['0XL',-2,-6,-2,-0.6,-1.2], ['1XL',-2,-6,-2,-0.6,-1.2], ['2XL',0,0,0,0,0],
+      ['3XL',2,6,2,0.6,1.2], ['4XL',2,6,2,0.6,1.2],
+      ['5XL',1.5,8,2.5,0.6,0.6], ['6XL',1.5,8,2.5,0.6,0.6], ['7XL',1.5,8,2.5,0.6,0.6],
+      ['8XL',1,10,2.5,0.6,0.6], ['9XL',1,10,2.5,0.6,0.6]
+    ]
+  }
+};
+function gradedValue(value,delta) {
+  const parts = /^([+-]?\d+(?:\.\d+)?)(?:\s*[-–—~～至]\s*([+-]?\d+(?:\.\d+)?))?$/.exec(String(value ?? '').trim());
+  if (!parts) return '';
+  const shift = number => String(Math.round((Number(number) + delta) * 100) / 100);
+  return parts[2] === undefined ? shift(parts[1]) : shift(parts[1]) + '–' + shift(parts[2]);
+}
+function sizeOffsets(rules,sleeve) {
+  const base = rules.rows.findIndex(row => row[0] === rules.base);
+  return rules.rows.map((row,index) => {
+    const totals = [0,0,0,0];
+    const step = index < base ? 1 : -1;
+    for (let i = index; i !== base; i += step) {
+      const [,length,chest,shoulder,short,long] = rules.rows[i];
+      [length,chest,shoulder,sleeve === 'short' ? short : long].forEach((value,column) => totals[column] += value);
+    }
+    return totals;
+  });
+}
+function gradedSizes(record) {
+  const block = node('div');
+  block.append(node('h3','','尺码表（cm）'));
+  const bases = record.sizeBases ||= {};
+  for (const [group,rules] of Object.entries(grading)) {
+    const original = record.sizes?.find(row => String(row[0]).trim().toUpperCase() === rules.base);
+    bases[group] ||= sizeColumns.slice(1).map((_,index) => String(original?.[index+1] ?? ''));
+  }
+  const controls = node('div','size-controls');
+  const scroll = node('div','size-scroll');
+  const hint = node('p','size-hint');
+  let active = 'standard';
+  const tabs = Object.entries(grading).map(([group,rules]) => {
+    const tab = button(rules.label,'button',() => { active = group; renderSizeTable(); });
+    controls.append(tab);
+    return [group,tab];
+  });
+  if (editing) {
+    const label = node('label','','袖型');
+    const select = node('select');
+    for (const [value,name] of [['long','长袖'],['short','短袖']]) {
+      const option = node('option','',name);
+      option.value = value;
+      select.append(option);
+    }
+    select.value = record.gradingSleeve || 'long';
+    select.onchange = () => { record.gradingSleeve = select.value; save(); renderSizeTable(); };
+    label.append(select);
+    controls.append(label);
+  }
+  function renderSizeTable() {
+    for (const [group,tab] of tabs) tab.setAttribute('aria-pressed',String(group === active));
+    const rules = grading[active];
+    const values = bases[active];
+    hint.textContent = editing ? '填写 ' + rules.base + ' 基码，其他尺码按档差自动计算。支持输入 112–114 这样的范围。' : '';
+    if (!editing && !values.some(value => value.trim())) {
+      scroll.replaceChildren(node('p','size-hint','暂无' + rules.label + '尺码数据。'));
+      return;
+    }
+    const table = node('table','size-table');
+    table.setAttribute('aria-label',rules.label + '尺码表（cm）');
+    const head = table.createTHead().insertRow();
+    for (const name of sizeColumns) {
+      const header = node('th','',name);
+      header.scope = 'col';
+      head.append(header);
+    }
+    const offsets = sizeOffsets(rules,record.gradingSleeve || 'long');
+    const calculated = [];
+    const body = table.createTBody();
+    rules.rows.forEach(([size],index) => {
+      const row = body.insertRow();
+      const isBase = size === rules.base;
+      if (isBase) row.className = 'base-row';
+      row.insertCell().textContent = isBase ? size + '（基码）' : size;
+      sizeColumns.slice(1).forEach((name,column) => {
+        const cell = row.insertCell();
+        const delta = offsets[index][column];
+        if (!isBase || !editing) {
+          cell.textContent = isBase ? values[column] : gradedValue(values[column],delta);
+          if (!isBase) calculated.push({cell,column,delta});
+          return;
+        }
+        const input = node('input');
+        input.setAttribute('aria-label',rules.base + ' ' + name);
+        input.value = values[column];
+        input.oninput = () => {
+          values[column] = input.value;
+          for (const output of calculated) if (output.column === column) {
+            output.cell.textContent = gradedValue(input.value,output.delta);
+          }
+          save();
+        };
+        cell.append(input);
+      });
+    });
+    scroll.replaceChildren(table);
+  }
+  renderSizeTable();
+  block.append(controls,hint,scroll);
+  return block;
+}
+function fitDetails(record) {
+  const wrap = node('section','fit-details');
+  if (editing || Object.values(record.sizeBases || {}).some(values => values.some(value => value.trim()))
+      || record.sizes?.some(row => ['M','2XL'].includes(String(row[0]).trim().toUpperCase()))) {
+    wrap.append(gradedSizes(record));
+  }
+  for (const [field,name,placeholder] of [
+    ['categoryPath','类目路径','例如：男装 > T恤 > 圆领T恤'],
+    ['sampleAddress','寄样地址','填写收件人、联系电话和详细地址']
+  ]) {
+    if (editing) {
+      const label = node('label','fit-field',name);
+      const input = node('textarea');
+      input.rows = field === 'sampleAddress' ? 2 : 1;
+      input.placeholder = placeholder;
+      input.value = record[field] || '';
+      input.oninput = () => { record[field] = input.value; save(); };
+      label.append(input);
+      wrap.append(label);
+    } else if (record[field]?.trim()) {
+      const block = node('div');
+      block.append(node('h3','',name),node('p','',record[field]));
+      wrap.append(block);
+    }
+  }
+  return wrap;
+}
+const visualReferences = [["003","红金暖调晚宴，年份灯牌和圣诞树交代节庆，前景餐桌营造聚会氛围。模特直视镜头举杯，杯子偏左，黑色圆领短袖的正面和肩袖仍清晰。","生成一张跨年晚宴男装场景图。成年男模面对镜头，半身坐在餐桌旁，单手从画面左侧举起高脚杯，手和杯子避开衣服正面。后台布置金色年份灯牌、暖色串灯、松枝与少量红色装饰。用暖侧光勾出黑色上衣的轮廓，餐具前景和灯光背景轻微虚化，衣服保持清晰。年份按活动实际年份设置，可先留空后期排字。\n统一要求：以商家上传的正面、背面和面料细节实拍为产品依据，保持实际版型、颜色、纹路、厚薄和做工。输出竖图 3:4、1350×1800，高清电商摄影，衣服是主体，无水印。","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"],["021","浅灰棚拍背景，正面作为大图，后背和侧面辅助展示。用白色虚线区分左胸小标、后背大图和外侧袖标，三个角度的军绿色一致。","生成一张浅灰底男装定制位置示意图。用同一成年男模、同一件实拍参考上衣，正面主图放下方居中，后背放左上，侧面放右上。若商品支持对应定制，分别在左胸、后背中央、外侧袖口上方放白色虚线框并标注 YOUR LOGO，虚线框是图层示意。三个角度衣色、肩线和衣长一致，正面放大，后背和袖标完整可读。只标实际支持的位置。\n统一要求：以商家上传的正面、背面和面料细节实拍为产品依据，保持实际版型、颜色、纹路、厚薄和做工。输出竖图 3:4、1350×1800，高清电商摄影，衣服是主体，无水印。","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"],["027","深蓝礼盒斜向打开，三件白色 POLO 齐排，红蓝领边和三扣门襟朝向镜头。手持盒盖增加开箱动作，白衣与深蓝盒体对比明显。","生成一张礼盒开箱商品图。若实际售卖为三件装且含礼盒，将三件商品按实物折叠，依次并排放入实际颜色和结构的礼盒，领口及门襟朝上。侧上方俯拍，让盒体呈对角线，手扶盒边且不挡领口。用柔光保住白衣纹理，背景用低调的室内桌面与暖光。仅实际为三件装时加 3 PCS，实际无礼盒时改成桌面并排展示。\n统一要求：以商家上传的正面、背面和面料细节实拍为产品依据，保持实际版型、颜色、纹路、厚薄和做工。输出竖图 3:4、1350×1800，高清电商摄影，衣服是主体，无水印。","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"],["041","冰蓝碎冰作背景，黑色运动短袖居中悬浮，冷色反差强调轮廓。右下圆窗放大面料，原参考的大号温度字是海报信息。","生成一张冰蓝碎冰主题的运动上衣商品图。商品正面轻微侧转、居中悬浮，冰块退到轮廓之外，保留领口、插肩缝线、袖口和下摆。右下放圆形细节窗，使用商家上传的同款面料近照，纹路和孔眼应与实物一致。上方留短标题空间，避免大字盖住衣服。只使用商家已确认且有依据的性能文案。\n统一要求：以商家上传的正面、背面和面料细节实拍为产品依据，保持实际版型、颜色、纹路、厚薄和做工。输出竖图 3:4、1350×1800，高清电商摄影，衣服是主体，无水印。","i6q7jam5d4ichJapgI2gi56vcouggZqtm7PAhZ6vkqm4vdDYnLXCf5epiZ6vhZyuhp6vgpyujqe2d5apd5Knf6G0c46jgZ2wlbDAdY6hZXaDcoeVbX+ObXqMa3+QXXF41uHm1tvezNPXq7S60Nbaoa20epWo0tvhxs3R1Nveu8PI1tzf1drc0NfbqLK5yM/T1tzgztXauMHGdY6gepmseZuudo2hdYiec4qgdJKocoyfZHR/YHF7ZXJ/aHaFYHJ93+XnwcjM0NbZsb3E4ubopbK6vczU3uTl1tzf2d/h2+Di2d/hxM7S2+HkpLO62N7gw8zQztbZxM3Re5OmgZ6xgaO3eZKleIugeJCleZywcoaYZ3OBZHJ/YXN/ZnSCbH2NcYGPcYGPeI2dcoiYjqGtqLa+hp+weJOig5upiqSwjKOwiqKto7W+iaCsgpSihZaihJyoiqGufZelhp6vgpiogp+whaO1h6Cyiai6d4ybcYCPdYWWcoSXc4KXb32PZ3KAdYOWcomdcn6TcoSalK29rsLNjaGyiqe3hqKynbjGnbnGjKCxi5+ukKi1k6i4mrO/iJ+qYm94ZXV+hp6sjaKxi5+vj6Oxk6WzgY+ddX6Ldn+OdH+PdoeZdX+ScXqNbX+RdX+QeIufdoqddoyhepOoobnGsMfRnbbCqsLNnrW/W2lwIyksIigrJCksYmhsQUZJISYpIygqKy8yLzM2RkxSY2lyi5mlvc7XmKq2jJajeH+QdYOTdn+RdICUd5SocIaassfQlaq4m7bEnLfFkay7k6u5rcPOpba9bHV6MjY6Ky8yJiotJCgrJSksqa+yWV9hIycrJCgrIycqJiotKCwvKi4xLTE0OkBEW2Jqmay3n6+7fo6dh52tgp+zeZirbXyNip2ulqu5s8fRpb7JnLbBkqawVmFnNzs+MTU4LTE0KCwvJysuJSksJCgrIycqIycqJSksJiotJiotJysuJysuKCwvKCwvKi4xLzM2R0tPo7fBqbvGscbRi6e1g5qrfJWnjJqqjZ+wr8bRprfDipynPEBEMzc6MjY5Mzc6MDQ3LDAzKi4xKCwvKS0wKS0wKCwvJysuJysuJysuJysuJysuJysuJysuKCwvKS0wLjI1Tlhepr3ImK26p7zIwtTdssXOgIuYrLfBl6m2jJalWmBnMjY5MjY5NDg7NDg7LzM2LTE0Ky8yKy8yKy8yKy8yKS0wKS0wKCwvJysuJiotJSksJSksJSksJSksJysuKy8yLDAzmqq0pbnFlqq4iZqpc3+ShJmppb3Jn7jFlrG+SFBVMDQ3NDg7Nzs+NDg7LzM2LTE0LTE0Ky8yKy8yKy8yKi4xKS0wKS0wJysuJysuJiotJSksIycqIycqJCgrKS0wKCwvU1lig4udfIeYfI2db3aIiKW2gJmrhp2ulLC9P0ZLMDQ3ODw/ODw/Mzc6LzM2LTE0LTE0Ky8yKy8yKy8yKy8yKS0wKS0wJysuJiotJCgrIiYpIiYpIycqIycqJSksJiotNz1ChZOlgZOme5OkcHyNeJSpeo6ig5anlK26P0ZLJysuMzc6NTk8MTU4LjI1LTE0Ky8yKi4xKS0wKi4xKy8yKS0wJysuJysuJCgrICQnHSEkHCAjIiYpIiYpISUoICQnIycqf5OjkbDAjaq6fJKihKCyfZWphZmskqq3PkZLJiotKy8yMzc6LzM2LTE0Ky8yKy8yKi4xKi4xKi4xKi4xKi8xc3l7XmNmISUoICQnHSEkERQXICQnICQnHiIlHSEkJSsveIiVgpSleYaVbniHhZemprvIkKi3n7XCS1JZKCwwICQnSk5RmZ+imJ6hmJ6gmJ6hmJ6gmJ6gl52fXWJlLTE0mqGjjpSWHyMmHyMmLzM2Z2ttl56go6qsoqmrrbi9przHjKi5gpqseYyeeJOncXeFdH2NfYyejJiolZuln6avpauybnN2nqSnnKOlm6Kkm6GkmqGj4urs5u7wUVZYJCgrJCgrIycqJCksh42P5Ozu4+vt2OPozNvhzt3j1+Pos8DKhpWnf5mseZOndIueanF6b3V+eH+Mh5OjobXBrLvGrbvFaXJ3Mzc6MDQ3LTE0LTE0eoCC6vL0g4mLKS0wKCwvKCwvJSkslpyf6vL0sLa5PEFFrcTOqcDMmqq4kJuqiJemgZanf5uud5OndI+janF5a3J6dHuGhZKgkZuomaGrpLC6dn+GMTU4LjI1LTE0SU1Q4ursvsXHLDAzKS0wJysuJysuPkNG6fHz2eHjKy8yNDk9rcLMt8vUpsDLm7fEiae2j6q5hqO0doWYh6e4cX+NbHaAdX6HhY2akZijm5+qoaSseX2CMDQ3MDQ3LzM2usHD5/DyTlNWLTE0Ki4xJSksJCgrYGZo6vL0sLi6JSksOT9DtcrVuM7Xn7jElqi3hpWmn7fDkrHBcHyNdYeZcHyNc4WXs8HL4uzu4+vu4+zu1+DjdXmANjo9Mzc6aG5w6vL0o6qsLjI1Ky8yKS0wJysuJSksU1lb6vL0yNDSJysuMzg8qcDKq8PPnrbEjKe3hp6vjam5e5ircYKVb3qLdYyfdoubdomYgZeng46ZiZScpbO+d4GIOj5BNTk8wsnL6fL0TlJVLjI1LTE0Ky8yKi4xKS0wLDAzz9fZ6vL0e4GEKC0xnrS/p73Jn7nHiKW2dYaac4Waco2icISZdYCRdYucdIeYdo2cfpOjjJ+rgYqTj5eeeYSMOz9CVlte6vL0wcnLMDQ3LzM2LTE0LTE0LDAzKy8yKS0wSU5R0dja6vL0vMPGx9Ta1uHmxtfevMzUn6y5coSXcoqehJ+vnLXBip+ueIqZe5SkgZamoLfDjaCtjZyocH6GOj5BZmxupq2vcHZ5LzM2LzM2LTE0LTE0LDAzKy8yKi4xKCwvKzAzc3l7q7K02ePm3Ofr3unt0+DmjKa2cYidcIabk7HAfJyveIeVdIKQdYmXcICNgJOhiZ6rm6+6ZXB3Oj5BNzs+Mzc6MTU4LzM2LjI1LTE0LTE0LDAzKi4xKS0wJysuJCgrIiYpJCgrfpGdi6a1nbfEsMbRd5itc5OndJSpgqO3eJOobIGSX3R6YnF0ZnV7c4KNgZKfeYCKVlthOT1ANzs+Mzc6LzM2LzM2LTE0LTE0LDAzKy8yKS0wKS0wJysuJCgrIycqJCgrc4SRlK29mrC8rL/Im626hJOlcXmMfJCif5qsbXyLZnuGbXV+cXqHcYCNbnqBdXyFVVpgNzs+NTk8MTU4LjI1LTE0LDAzKy8yKi4xKS0wKCwvJysuJSksIycqIycqJiotpqyw5ufl5ebi4+Pf5OXg5ujkusbNlaa0hpuscYORbXqFaHR7Z3N5Z3R4aHV4bHmATFJXNDg7MTU4LjI1LDAzKy8yKi4xKCwvJysuJysuJysuJSksJSksIycqIiYpk5WV4+Tf4uLf3d7a1tfT1NTR19jU4eLel6KvcHiMand/Z3Z+WnN3UXJyUXJzZ3R3cHyFTFNZMTU4LjI1LDAzKi4xKS0wKCwvJysuJiotJiotJiotJSksJSksIycqJiotf36BbW1wfX2Ck5SZgoGGbGxwamludXR4kJigeY6iXnR9XHJ4U3Z/R3J5Z3qDcIKNhJmmdISNRk9WOT5CMDQ4Ki4xKS0wJysuJiotJSksJCgrIycqIycqIiYpICQnKS4xYWJmSUtPTU9SXFxgXV1iW1tgUVNXT1BUi5GXjKq7Z3Z+WXV8UHF4aXqHcYaPaneAcX6Le4+cdoWUdoKQhpupn7S/kaezkaStkqKrboSQjpyjpa2xqbK2t7/Do7W+rcHNf4uQDQ8RBwgJBwkJCQsMDRASFxodKS0vipqogZuucH2IaH6IZHuGl6y4k6ewaHh+aXd/aXqBfJOhfpSjgpurkKm2kau4l7C9p7zHobjDnrXBnrC7p7vHiKCveJCieJCif52tand+HR0dAgICAgICBwkKPkNHj6Otiai5eY6imq65oLO7c4uVWYWMorzChZynmq+7f5OffJGgeYuadouceoqYiJqofoyYeIuafpWmkay5kaq4pLzHmrC9dImbeJOmfp2uiKa3haK1fI+dgJWfiqKwf6Cze56ze5yxcYqf"],["067","深蓝到浅蓝渐变，白色运动衫居中，底部少量透明冰块和薄雾。轻微衣褶表现垂坠，袖部黑线及侧边竖字是辨识点。","生成白色运动短袖的冷色商品图。用上深下浅的蓝色渐变背景，衣服正面轻微倾斜悬浮，保留肩袖接缝、袖上色条、侧边字样及下摆。衣褶轻而自然，白色区域不过曝。透明冰块和低浓度雾放在下缘和两角，顶部留白供后期添加已核实的卖点。\n统一要求：以商家上传的正面、背面和面料细节实拍为产品依据，保持实际版型、颜色、纹路、厚薄和做工。输出竖图 3:4、1350×1800，高清电商摄影，衣服是主体，无水印。","M1FsM1FtNFJuNFJsNlRvOFZyOVdzOVdzOVdzOVdzOlh0Olh0Olh0Olh0Olh0O1l1O1l1Olh0PFh1PFl2PFp2O1l1O1l1O1h0Old0Olh0OVdzOFZyNlRwNVNvNVNvNVNvNVNsNlRuNFJrNFJuNlRwNlRwN1VxOFZyOVdzOVdzOFZyOVdzOVdzOVdzOlh0OVdzOVdzOVdzOVdzOVdzOlh0Olh0Olh0Olh0Olh0OVdzOFZyNlRwNVNvNFJuN1VxNVNvOFZuOlhxN1VuNFJtNFJuNlRuNlRwNlRwN1VxOFZyN1VxN1VxN1VxN1VxN1VxNlRwNVNvN1VxN1VxN1VxOFZyN1VxN1VxOFZyOFZyN1VxN1VxNVNvNFJuNVNvNlRwNlRwOFZvO1lxO1lxN1VtNFJrNFJuNFJuNFJuNFJuNFJuNFJuM1FsMlBrNFJuM1FtM1FrM1FtNFJuNFJuNFJuNVNvNFJuNVNvNlRwNlRwNVNvNVNuNFJtNFJsNVNuNlRwNVNvNlRuOFZuOFZuNlNtNFJqM1FsMlBsMlBsNFJuM1FtM1FtNFFtM1FtNFJuM1FtM1FtM1BsM1FtMlBsMlBsMlBsMlBsMlBsMlBsMlBsM1FtMlBrMlBrM1FsNVNvOFZvN1VxNlRuOVdvNlNsmaawYXWHc4SVboGTe4ybcIKSbYCRhpSheoubXnSKan2QfI2daXyOZ3qMg5KhQ110i5qmZHiJaHyNVGuAXXKFbICRgI+dcoSUYHSHcIKUM1FtN1VvN1VxOFZuOlhxN1RuWHCGQFt0TWV9VW2DTWZ9R2F5VGyCVm6ESWJ6R2J6UmqBXHKHUmqAT2h+SmR8OlZxVW6EQFt0WG6ERV94Tmd+TGV9Tmh/S2V8SmN5cYSVNFJuN1VvN1VwN1VwOFZvOFZuN1VuNVNuNFJuNFJtNFJuNFFuNVJvNlRwNVNvNlRwNVNvNVNvNFJuNFJuNFJuMlBsM1FtNFJuNFJuNFJuM1FsMlBsMlBsM1FtM1FtNFJuN1VxOFZyOFZyNlRsOFZuOFZuOFZuOFZuNlRwNlRvNVNuNFJtNlRvNlRwNFJuMk9qMU5oMU1oME1nMU1nS2J3e4qYhJSiSWJ4Mk5pNFFsNFJtNFJtNFJtNlRwN1VxOFZxOFZxOFZxN1VxNVNvNlRuNlRsNlRsNVNsNVNvNFJsM1FpNFJtNFFtNFBqdoiY0dfcvcPHtrzBqrC1k5md0tfa4+fq9fn89/v+2d/kp7G7boCRM05mMlBpNVNuNVNuNVNtNlRwN1VxNlRwNFJuNFJuNFJuNFJsNFJtNFJuM1FtMU9qZnqMpbG65evt9vr99Pj77vL13uLl1drdpquv7fHz9vn8+Pv9+/39+fz99/v+9vr81NvhTGR5M1FtM1FrNFJtNVNvNlRwNVNvOFZyOFZyOFZyOFZyOFZyOVdzNlRvtsHJ8PT17/P19/v88fX38fX45urt6Ozv9fn88vb57vL16e3v4+fp5urr5+vt6e3w1dnc2d3gxMrOR192N1VxOFZyOVdzOlh0Olh0QF56P115Plx4PVt3P115PVt3jJyp4ubp8fX37vL16u7x7fH04OTn3ODj5urs7fHz8/f58/f58vX27/Pz6+7w6u3vz9PWub3Atrq9yMzPuL/DT2Z7PVt3P115QF56QF56SWeDSWeDSGaCR2WBR2WBWHGH8PX46e3v09fZ6u7w7/P26Ozv6Ozv8fX48fX46u7x7/P18/f59/v89Pj66+/xxMnLub3AtLi7s7e6t7u+r7S35uvtZHqQR2WBSGaCSGaCUXGNUG+NUnKQUXGPTGqFq7W92t7h5Ojr1trdu7/D3uLl6+/y7fH06e3w6+/x7vL18/f58vb58PT36Ozv1Njbp6yvqa6yrLC0sbW4sbW4t7u+s7zFT2yFTm2JT2+LUHCOV3iXVneWWXqZV3iWgZSl4eXn3+PmztLVub3Ad4KLs7i7yc3QyMzPzNDTy8/Syc3Q0dXX19vd4eXo1NjbztLVrLG0h5OeU26Gfo2bnaWsd4maT2+LVHWTVHWUVXaVV3iXX4CfYoOhXn+eXn+dZH2Ri5Sbq6+yvMDDi5iiTmyGlJqfrbG0rrK1w8fKu7/C2NzfzNDT0NTX0tbZvsLFvMDDpKmsfpCgW3ybW3yaWnqYW3yaW3ybW3ybXX6dXn+eX4CfZ4imcJGtaIqna4yqdJSvcY6peJCkfZGkYH+dXX6cmJ6lpKirw8fKwcXI2t7hwMTH1dnc4OTnwsbJwsbJub3Aq7C0cYidY4SjZIWkZIWkZYalZYalZYalZoemZ4inZ4inb5Gub5Ctb5Cuf566f5+5fp65gqK8fJy4gaC6cpKulp6luLu/yc3Q1dnc1Njb5urs3eHjy8/Syc3QztLVv8PHvMHEcYqgbI6sbY6tbo+tbo+ubo+ub5Cvb5CvcJGwcJGwgaK9eJm3dZa1fJy5javEgaG9fJ25eZu5g6O/eZm1maKpw8fK2t7h4eXo6Ozv29/h3+Pm4OTn5ens3ODjxMnNvcHEeJCkdJW0dJW0dJW0dJW0dJW0dJW0dZa1dpe2dpe2hKS/hKXAe5y7e5y6jKvFfp+8eZq5epu6f6G+dZW0nKatpqqt1dnc4ubp1dnb3uLl5Ojr3uLl4eXo2t7hxMjLt7u+h5uteJm4epy7epu6eZq5eZu5eZu5epu6eZu6epu6ka/HmbbNfp+8fp+8jazHfZ69e527g6TBgaLAfZ25lZ6lsra5u7/Cyc3Q0tbZ5ens29/i3uLl4eXo2t7gtrq9xsrNlai5eZq5fJ28epu6e5y7e5y7e5y7fJ28fZ69fZ69m7fOpr/Uj63HgqS/hqfDeZy6eZu5fJ68habCgqG8sLe9xsrN1trd4ubp29/i09fZ3+Pm5+rt4OTmxsrN1Njb2t7ho7TCeZq5fJ28e5y7e5y7e5y7e5y7fJ28fZ69fZ69mbbOt8vbpr7UianEf6G+e5y7epy6epy6fJ28eZm1yM7Uur7BvsLFzdHU5urt4eXo29/h3eDj3ODj4+fq5urs4eXoscDMd5i2epy7e5y7e5y7e5y7fJ28fJ28fJ28fZ69lLHKscfascfZianEiqjDn7nOmrTKe5y7e5y7bo6rwcfL09fa19ve4OTn2d3g4+fp29/h3+Pm6e3w7vL02d3g6u7xvMrVd5i2e528fJ28e5y7g6TBfqC+fJ68fZ69fZ69jKvGrMPYu87eus7dpb/TpLzQ1+Hoj63GeZq5cI6rwcbKqKyvp6uuwcXI3eHjz9PW3uLl5+vt6+/x6e3w7PDz8fX4vszWdZe1fJ28hKTCi6vGssbWwtPgrcTWnrnPjqvGgaK/s8fY3ubs0t7mssjZeJy6i6vFnLbMfp+8dZSxobG+tsDHzNPY1drezdPX3+Pm5+zv6u7x6u/y7/P19Pj79Pj6wMvTdpi1e527habCiKnEwNHeo7vQjazFrMPVpr7ThqfCk7DJ1eHppb7RqcDTo7vQlrPLlrLKf6K9eZq5eJu5sMTUjKnCpLrMhKG6vsrUiKS7fJq0gp+2lq/Cq73Lp7rJmbLHiKfCiqnEjKvGk7HLq8PWscfZl7TMka7IiKjDrcXZh6jEh6fEpL3SkK7IqsLUssfah6jEfJ69fJ28fZ+9haXBg6XAhabBiqrFpL3Tk7HLgaO/hqfCk7HJvs/du8zas8jap7/Tp8DUlbPMiarFssjZqMDUiKjFlrPMhqjEuc3cmLXNhafCo7zRjKzGj67HlbPLgKK+f6C/f6C/f6C/f6C/gKG/hKbDh6nFhqjEjK3IhKbBh6fBl7TMxtTgvc/clLDIj67IkbDJja3HhafClrPMqsLWlbHLiavGiqvGtcnanrnQgqS/jazGk7HKja3HhqjDgaLAgKHAf6G/f6C/f6G9f6C/gKG/hKbBh6nEh6nEg6XAk7DHmbTLwtHdpb3QhaW/jq7IjK3Hh6nEhafDk7LLm7fPja3HhqjDhqjDrMPWorzRg6XAiKnEiarFh6nEhKbCgaK/gKG/gKK/gKHAgKG9gKK+hKbBhqjDh6nEhqjDhKXAk7DIm7bNwNHet8vchqW/jq3Gja3Ih6nEhabEjq3Kor3Ui6vGhKbBhqjD"],["127","左侧深底大标题与蓝色图标，右侧为白色 V 领长袖上身效果。斜线分隔两侧，黑白反差突出 V 领、袖型和腰腹贴合度。","生成男士 V 领长袖的黑白蓝商品海报。画面右侧约六成展示成年男模上半身，人物轻侧身，手抬到脸侧，V 领、袖口和下摆清晰。左侧约四成用黑灰底、白色大标题和蓝色细线图标，排放 2–3 个商家已确认的卖点，信息区与衣服之间用简洁斜线分开。标题可用 MEN’S V-NECK LONG SLEEVE T-SHIRT，性能描述留给后期核实添加。\n统一要求：以商家上传的正面、背面和面料细节实拍为产品依据，保持实际版型、颜色、纹路、厚薄和做工。输出竖图 3:4、1350×1800，高清电商摄影，衣服是主体，无水印。","AwUJAQUIAQUIAQUIBAcLBQgMBgoNCQ0QCw8SDRATDhAUDxMWEhUZGBseHh0hFxYaOTk6GBcXUT42JxkVJhYRCQYEFQwHKRoRGw8JEw0JZmdtcnR+cHJ+aWt3Y2VxW15pAgUIQURGPT9BTU9RUFJTR0hKQkVHXF5gHSAjDBATDhIVEBQXExcaGRwfGhsfMDAxKSkpIyEhKhoSLBoRFAsGJhgQNB4SFQwHFQ0IFxAKdnh+dXeCcXN/bG56Y2ZyVllkAgQIenp7ra2tgoKCUlNUqqqqOTw+gIGBJiksDBATDxMWERUYFBcbFhodGBkcPDw8HR0dMC4sPzUvq4Foq3pdt4BilmVJLB0THhUPa0xBgoSMfX+KeHqGcHJ+W15paWx0AgUIOzw9RUdIUFFRPT4+WVpaFhodVFRWKSwvCw8SDhIVEBQXExcaFhodHB0gSkdGk4R9z6+gjWpdYUtAondfeVhHbU4+fVpFZUQzmnduiIuShIePgIKNcHJ+bG53Z2lyAgYJREZIQUNFAwcKP0FDRUdJUVRWYWJlZGZoRkhLTlFTPD5BExYZFBgbNjg6j3x2uZSFuY19iWJUHBYWXUc+ExANKR4ZqnpeqH5on5mbj5GYi42ViIqSfH2IhoeNX2FrAwcKfoCBiouMQURGkpKUxsbGqKmqPkFClZWWb3Fz39/fKCotEhYZEhUZQUFEzK+lhFdKe0tAb05LV09QuIp4h1tHlGZOp3pjuJB6paOmnZyhlZSakpGWm5qff4CHe3uCBQkMSkxOhIaHKCstf4GCpaWmlpaYODo8j5GRdHV3sLCwR0pMFRYaLS4yqqKfyqCQpHNna1NPPTxAV1ZbqYd9iVlJonddontnrIJoxLCiqaesoJ+kn56jn56kjo6Uh4eMBQkMERQXIyUoBQkMJiksJSgrLzE0ODs9OTs9KSwvKy0wLC8yEhUYhISG8PH6yLzAgnZ0kZGTxsXL7/D53tPSrYRskWpUjGFKsIRoy6yY7O31x8fMqKesn56jmpqecnR9BQkNEik4Gz9WG0BaGjlPFzJJH0VgGDVJFi0/HUNdIU9sGS8/HSAj6Ofs1tfn2Nno9/f88fD67e758/P84+Lzt5J/nG5Tnm9Tsoxz3dnk6uv77vD67u3yvr7Ampmednh/BQkMDhojEiItEyIvEh4tBgoPBgoNCQ0QCg4SDBATDhIVDxIVdnd85uf03N3u5ebw6ev45eb36er56+z73t/z08fMwJN3x6SR2tbj4uP47O397fD88fP8+fn9zs3PfXyDBQkMHyIlNDc4JyotIiQoLC4wOz0/LzI0DhAUDBATDhIVHiEk2Nrj4uPz2dvq6ev43+Dz4eL15uf55OX54OH24OH04Nni4eL04OH25OX57O797/H88PL79PX78/T8n5+lBQkMFBwiGSQrIi01GSIpHys0HCYvJS43FyQuDBATDhEUpKWs6ez63N3u293u3t/yz9Dl3N3y4OH15OX55OX54eL35OX45eb65+j76er87e/88fP86+z57O756uz5nZ6mBQkMDx8sFCs8Eyk4DhwoFCo5ESMwFik5FSk4DRIWT1BV7/H94eP31dbo1NTn0dLmwMHW1dbr3t/04OH25+j75uf65uf76er86uz86+357vD86uz65uf25Obz4uPypKWwBQkMBQkNCxYfBQkNAwcKBQgLBQkMCQsOCg0QCg0Rvr/H6On71NXqz9DkycrfxMTWpKKv0tPn2dru3+D14uP45+j65uf86er86+z96+z86uv75eb32Nnr19nm3N7ur7G8BQkMDhkiOj1AHSkyMzU2Pj9BHiEkGh0fDBATHB4i6+z62drvx8jczc7ixcbWlpaapaOr0dDj1NXq5OX43+D15OX55+j75+j76uv95+j74eL11tfqy8zf2tvr2NroqKq0AwcKDhkiVldZDBYfHicuJzE6KTM8KzU9Cw8SOj1C5OX4yMndxMXaiYuYP0BDjIyMq6qwz83f3d7y3N3v5eb43+D14uP34+T54+T53+D11NXpycnbycva29zr3N7srq+6AwUJAwUKChIbAgcLAgUJBAgLAwcKBQkMCw8SEBQYV1hhfX6LP0JKHSAnISMndHR0qqmv0M/h4+T21tfs6er55eb429zx2drv29zx0NHlycnbtbPFzM3f5+n23+Hwm5yoAgQIChMaJy82DBUdKSssLzAxMTI0JykrEBQYExYaFBcbFxshGx4kHiEnIiUrREZJrKyz1tfp4OH13d7z2tzv7e785eb429zw1tfrycrcz83dq6e04OHy4+T16Or6i4yZAwMIEBoiOTk5FBwkKSwvNTc5Cw8SDREUERUZEhYcFhkfFxohHSAnHiEoJiguLC0zpqWw29zw3N3x5uf629zx3N7w6+364OHz1NXn1tbp1dXmrqu56On66er85Ob4f4KNBAMIBwsSDBQdCAwTDhkiEh0nEBccERUYEhUZEhYaFhkfGRwhGx4lICMqJSguLS4ynp+r3+D12drv6er74+T43t/03+Dy5uj15ef229zr0dDht7TC5+j56er66Or3bnF5BAMIBwwSDBQcBw0UHSAiKy4xIyYoEBQXERQaEhUaFBcdFxohGx4lICIpIiUsHSAkqaq35uf64OH14uP16er74uP33d7y3d7x1tfq2djr0c/ftLC95eb17e356Ov2UVNdAwMIExwkkJCQGyYtKy0uOTo8P0FCHSAjEBMYERQbERQbFBcdFhkgGhwhGR0hHiElwMLP6+z85+n63N3x6ev34uX22Nnu2dru3N3w3Nzr3t3pu7nG4uTw7e721dfmOj1FBAMICRAZMjtDDBUdEyAqEyArFCIuDREVDxIXDhEYEBMZExccFxohGx4kICMnHyEl29zs5+j58PL88PL85uj16ez36+345eXz4eLv4uPv19blvbvH7/D56ev1tLXFNThABAMIBAULCxQdBw0QCQ0QCg4RCw8SDhEVDREVDxMWEhYaFhoeGR0hGx8kHyIpMDM36ev75ef51tns2Nnq2drs0dPm0dPn1djq3+Dx4+T109Hk3t3l8fP93uDzl5mnPUBHAgQIERskGh0fFCApOjw9S0xNMjQ2ERQYDhEVDhIYERQaFBccGBshHSAnISQrYWRo7O/83OH04+b16uz56Oz56+766ev33+Lw3uDv1Nbox8nY9vX86ev6ztHkV1pjODtCAQUIDBcgHB8jEBslGyYyIy87FSEsFiItFyQwFyMuEBQZFBgbFhkfGR0jHCAltre79vj88PL87fD77O765ur34OPy4+Xz6u375+v46Ov58PH77vD63eDzioyZNDg/JikwAQUIAgYJChMaBgoNCAwPCg0RCw4TCw8TDBAVDhIWEBQXFBgcGRwiHiEnIyYs09bg29/x3ODx4uPz2Nvw2t3x4eX16ez66u764uX14OPw7/D43uDuuLrKOz5GKSwzHB8mAQUICAwPDREUDhEUEBMXExYaDxIWFxodHSAjDxMWERUYFRkcGh4hGx8jQEFDqampyMnN3N7o6Ov37O/47fD47/H58vT68fP67e/39fb85+nz09Xlp6q2Q0ZLJyowFRkfAQUIDA8SLS8wFRkcHB8iP0BBFBcaLC8xODc5ERMXDxEWEBIWEhYZJSUoGhkaGRkaHBwcFxcXIiIjNDM2NTU2Li4uKSkpPj4+4+Pl7vD63eDvXl9lISEiQ0NEg4SGSktOAgUIERQXLjAwGBodFhkbLzAyDhEULS0xODk8DAwQDRATEhQYIyMmGhoaFRUVExMUEBAQExMTGRkZExMTDw8PEhISGRgXVE5N0s/N3t/rgYKNDg4OExMTQ0NEOTk6ODg4AQUIFhkbJygpGx4gGx0fLS0uFBQYKistKyosERIWCw4RLS0yIyImGBgYExMTEhISERERDAwMCwsLDAwMFBQUNjAssot1v491wsC9Z2hqHR0eGhoaFBQUNzY4JiYnGRkZAwQIAgQIAQUIAQUIBAYKBAYKBQcLBggLBwcLCgkOKiovIiEmGRkaExMTEhISDw8PDQ0NCgoKAwMDAgICKiIf0aaS2aOIuH5hZkQ0CwsLGxsbGhoaGBgYUFBQICAgDAwM"],["128(1)","冷蓝到白色渐变，黑色插肩运动衫正面居中，顶部黑底白字标题，底部三枚圆形图标横排。构图基本对称，衣服轮廓完整。","生成黑色运动短袖的正面悬浮信息图。以浅冰蓝到白色渐变为背景，上方留一行标题区，中间完整展示正面衣身，顶光和侧光勾出插肩走线、袖口与下摆。底部等距排三枚黑色圆形图标，搭配商家提供的已核实卖点；没有材料依据时可改成圆领、插肩袖、短袖等可见结构标签。衣服呈哑光，背景水滴仅作少量点缀。\n统一要求：以商家上传的正面、背面和面料细节实拍为产品依据，保持实际版型、颜色、纹路、厚薄和做工。输出竖图 3:4、1350×1800，高清电商摄影，衣服是主体，无水印。","eqnde6reeqndeqnde6rde6rde6ree6ree6ree6ree6ree6ree6ree6ree6reeqndeqndeqndeqndeqndeqndeqndeqndeqndeqndeqndeqndeqndeqndeqndeqndeqndfazefqvfdqDPWnufWnugWnufWnugWnufWnufWnugWnufWnugWnugWnugWnufWnufWnufWnufWnufWnugWnufWnufWnufWnugWXufWnufWnufWnufWnufcp3NfKvffKveha/hha/hZ4asdnZ2fHx8IiIitbW1WlpaY2Njfn5+nJycTU1NKCgoX19foqKiYGBgc3NzbW1td3d3WlpaZWVlcXFxpKSkaWlpZmZmsLCwpqamcHBwUFBQYH2hha/hha/hiLLiiLHieJvFZHSKcoKXeIieVWV7cICWXm6DV2l+XG6EdoifQlNpgZGnVGZ7coSZVmh+cYKXY3WKV2l/XW+FYnSKWWqAVWd8VGZ8bH2SaHmPXm+EZneMdJfAiLHkiLHkjrTjjrTjjbPijrTjjrTjjrTjjrTjjrTjjbPieJe/eJa9dZK2cY2ydJC1f5/HdJG2e5rBe5vCdpS6dpO5eJe9co2xdZK4jrTjjrTjjrTjjrTjjrTjjrTjjrTjjbPijbPik7jmk7jlk7jlk7jlk7jlk7jlk7jlk7jmk7jmlLnmlLnmlLnmkLXhjrHek7jmlLjmlbjmlLjmjK/ZlLnmlLnmlLnmlbnmlbnmlLnmk7nmkbflkbflkbflkbflkbflkrjlm77nmr3mmr3mmr3nmr3nmr3nmr3nm73nm73nm73mk7PaZ3qRMjY8ICEiLzU8OUFMOEBLLzQ7JCQlQUpTd4+tmLrlmr3nmrznmrzombzombvombzombvnmbzombvnmbvnoMPoocLnocLnocLnoMLnoMLnnb3hf5e0Z3iNTVdiLC4vKioqKysrKCgoJSUlJCQkJCQkJSUlKSkpKCgoKCgoNjk9VmNyan6UhJ+/nsDnnsHnnsHnn8DpnsDpnsDpn8DoqMfpp8fop8fop8fpp8foiKC8MTU4JycnJycnJycnKioqKysrKioqKysrKSkpKCgoKSkpKSkpKSkpKioqKioqJycnJCQkJCQkJCQkPENLmLXUpcbopcbopcbopcbopcbor83qr83qsM3qr83qsM3qLjI4FxcXGhoaICAgJiYmKCgoKCgoKysrKysrKSkpKCgoKCgoKSkpKysrLCwsKysrKSkpJSUlHR0dHh4eHR0dWGVzrcvprcvprcvprsvprsvpudLuudLuuNPuuNPuuNLuFhcZDQ0NDQ0NGBgYHx8fJCQkJiYmKCgoKCgoJycnJiYmJiYmJycnKCgoKSkpKSkpJiYmISEhFhYWFxcXFxcXSFBattHtttHtttHttdHttdHtv9bwvtfwv9fxvtfwu9PsEhMUCwsLCgoKDg4OHBwcISEhIiIiJCQkJCQkJCQkIiIiIiIiIiIiIyMjJSUlJSUlIiIiFxcXDw8PERERERERP0ZOvtbwvdbvvdbwvdbvvNbvyNzyyNzyyNvzxtvzkaGyEBAQDw8PDQ0NJyouGxwdGhoaHBwcHR0dHR0dHBwcGxsbGhoaGhoaGxsbHR0dHh4eHh4eNzs+FBUWExMTFhYWGhscu8/mxNryxNryxNnyxNnyz+Dzz+HzzuD0zuD0hpKgExMTEBAQCwsLQUZNUVhfEREREBAQERERERERExMTFBQUFBQUEhISEBAQDw8PEBAQGBgYgoyaFhcZDw8PFBQUFhYWtcXZzd/1zOD1y+D0y9/01+T11+T11uT11eP1zNrtsb3NpK69n6q3uMXVnKe0FxcYEBAQEBAQExMTFRUVFBQUFBQUFBQUEhISExMTFxcXHBwdvMrcr7zKpbC/p7LCsb7P0eD00+L10+P00+P00+P03un63en63Oj63Oj62+j52+j52+j52+j52+f50+DwHR4fFxcXFxcXGBgYFBQUFBQUFBQUFBQUFRUVGBgYGxsbQEJH2ub42uf42+j52+j62+j52+f52uf42uf42uj42+j45Oz84+z74uv64uv74er64er64er74er74ur74er7RUdMExMTDg4ODw8PExMTFBQUExMTFBQUExMTEBAQEhIScXZ/3Oj63un74On74er74ur74er64en64Or64Ov54ez66O796O/86O/95+/+5+/95u795u795+/+5u/+5u/+b3N6DQ0NCgoKDQ0NDw8PEBAQEBAQEBAQEBAQEBAQEBAQoKaz4en74uv74+z75O385O385O385O385O385e785e756vH76/L86/L85u/76vH76vH76vH86vH86vD+6PH/bXF3DQ0NDQ0NDg4OEREREBAQEBAQExMTFBQUEhISExMTqa+75O385e385e385O385O385O385O385e796vD86vH76vH76/L85u/75/D84Ov36vH76vH76vH76vH76fD9VFdcDw8PDg4ODw8PEREREBAQEBAQERERERERFBQUFhYWkZaf5+795+796O7+6O/+5u795O385O385e386vH86/L86vH96vH76O/74Or54ez56vH76vH76vH76vH76vH7MTIzEBAQEBAQDw8PDw8PEREREhISExMTFBQUFhYWGRkZbXB36vD+6vD+6vD96fH/5u/+5u/95+/86vH96/L86/P87PP96vH76vH76vH76vH76vH76vH76/L86vH7yc/XEREREBAQERERExMTFxcXFxcXFxcXGRkZGBgYFxcXFxcXLi8x6vD66vH76vL76vH86vH86/L86vH76vL86vL81eb07vX/7PP96/L86vH76vH76vH76/L87PP97PP9j5OZDw8PDw8PDw8PDg4ODw8PEREREREREBAQEBAQERERERERFBUVyM7X6/L86/P87fT+7PP95+/55O324+321OTx4Or37/T/7fT+7PP97PP97PP96/L87PP96/P86fH7Z2xvEBAQDg4ODg4ODQ0NDAwMDQ0NDAwMDAwMDQ0NDw8PEBAQFBQUpqqy6vH75+/55u/45e745u756/P95/D5y+Dx4Ov26/L87fP97fT97PP96vH77PL87fT96vL76vH7u8LKfoKGY2VoT1NWREdKODs9NDY3NTU3OTo8QkVHVVdaam1xiI2S09vk6/P96/L84+z14ev12eXx1uPv5O744/D64e347vX97PP86/L86PD57PP67vX86vL76vH75u745/D67PP77PP75u745u745+/56fH76/L86vH76PD66fL75+/55u/44uz14Orz5O325O321+Pv3en02OXwxtjmytvo3+r06O/36fD55e733+bspqmslJealZmcz9fh3+v26fH66vH66PD64+326fH7vMHIqK2ypquvvMHI5+/56PD66vL86fD64+3209/rmaGnrbK4oKWrt8LMxNbl3enz1+Tuxtjn4+z04Or06/P6p6uutbm9hYiLsbe7mqGn5+/56/L67PT65+/55O336fH6f4KFn6OnlpmdiIuO3eXu4uv03+nz4ev23+nzqLK5hIyQKCoqY2Zps7q/4Ov0zd3qsMncudDh2+bx5e726PD4zdPah4uOwsjOjZGVtLzC6vL57fT76fH54uv06O/56vH7kZWZpaqvpquvkZWY5/D53Ofz1OHu3efx5O33z9rkn6u1cHyGe4eRvsXN5u/44Or01uTv2OTv3ejy6O/32d7kzNTcxczVvcPIzdTbxs7V2+Pq6fD46vH56O/52uHq0tng09rhwMjPvcXN0NjhzdXd3+nz3Ofwx9Pcu8nVrsDPq73NusPNydDZ0djiz9fhytDZ5+743uny7fP63ujxsLi/pq+1r7nArLW8oKivtrq+wcPH0tXZ6fD43+ny1N7mytLZvMLHusDGpq20tLzDytTc5u734+z0ydbflJ+oq7G1rrS8pbG6jZmjkqOyhpiopbG74ev04er03efx5u/3y9TczdXc0drjytXeuMjVt8nYv8vU0dng5O304Orz5O324erzztjhws3XxNDcytLc4+z25u744ez11uLtvMvWtMfUqsHRobvOnbTIydPe2eDoy9La5Oz25O33"],["167","纯白背景配深灰修身短袖，三分之四视角显示衣身和袖片。胸前白色手写字是主视觉，袖口小字与下摆侧边竖字形成层次。","生成纯白底三分之四视角的上衣悬浮商品图。用隐形人台效果托起衣身，保留实物的圆领宽度、修身轮廓、袖口和下摆车线。按商品参考图忠实呈现已授权的胸前主字、袖部小标和下摆侧字，其尺寸、位置、方向与实物一致。用柔和侧光体现深灰布面与自然褶皱，产品四周留白，配饰默认省略。\n统一要求：以商家上传的正面、背面和面料细节实拍为产品依据，保持实际版型、颜色、纹路、厚薄和做工。输出竖图 3:4、1350×1800，高清电商摄影，衣服是主体，无水印。","/v7+/v7+/v7+/v7+/f39/Pz7/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz7/Pz8/Pz6/Pz8/Pz8/Pz8/Pz7/Pz7/Pz7/Pz7/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/v79/v79/v7+/v7+/v7+/v7+/v7+/f39/Pz8/Pz7/Pz8/Pz7/f76/f35/P36/f75/Pz6/P34/P35/Pz7/P35/P35/f75/P35+/z5/Pz6/P36/Pz6/Pz6/Pz8/Pz6/Pz8/f39/v7+/v7+/v7+/v7+/v7+/f38/P36/Pz6/Pz6/P35/P36/f75/f368PHvsrG0fn2BcnF2dXV5goKHlZWYsbGz39/d/P35+vr5+/v6+/z4/P35/P34/Pz8/Pz8/Pz8/f39/v7+/v7+/v7+/v7+/v7+/f39/Pz7/Pz8/Pz8/Pz8/Pz519faqKavi4qSf36DPz5EODc/ODc/ODc/OThAOjlAOTg+e3p95OXj/P35/P36/P35/P36/P36/P35/Pz8/f39/v7+/v7+/v7+/v7+/f78/Pz85+fnz8/SxcTJuLe+jo2YgX+MhIKPhoWPiomPaWhtOzpBNzY+NjU9NjU9NDM6MjE2NjU6WVhemZie0NDR+fn5/Pz8/Pz6/P35/Pz7/Pz8/f39/v7+/v7+/v7+2djanJuiiYiQiYeQg4KNgX+LfXuIfnyJgoCNhIKOhIKMhYSMcnF3PTxDNTQ8NDM7NDM5MjE2Ly4zZWNsbGp3amh1cnB8oJ+my8rL8fHx/P35/Pz7/f39/v7+/v7+09LVjo2TkI+Ujo2SjIuRiIePg4KKf36Jf32Kg4GOhIOMhIKNgoGLg4OLhIOKcnF5ZWRtYGBoY2NqdXV8dnWAdXOAcW98cG57b216bmx5bmx5oJ+l7u7u/f39/v7++Pj4k5KZjYyTjYySi4qRiYiQhYSMgYCIg4KMhYSNh4aOhoSNhIOLg4KNgoCLgH+Ig4KKf36Hfn2HfnyHiYiRdnV/eHeBc3F+cW98cG57cW98cG57a2l2dnV79vb1/v7+z8/SiYiPiomRiIePh4aOhIOMgoCLfn2GhYSMh4aOh4aOh4aOhYSMgoGKgH+If36HfXyGfn2FfXyFfn2HiYiPe3qDeniDd3WAc3F9b216bGp3amh0ZGNtWlhfwsLD/v7+p6aug4GMg4KMgYCLf36JfXuIeniFdnV/hYSMhIOLh4aOh4aOhIOLgH6Ifn2HfXyGe3qDe3qDeXiAjIuTgH+HfHuDenmBeXeBdHN9b215Y2JrXFtjV1ZeVFNZqamr7u7vj42W0M/Sjo2XeHeCdXN/bWt4ZGJvaWdyfn2FiIePiIePh4aOhYSMgYCIfnyHe3qDeXiAeHaAeXiBfnyEfHuEe3qEeniCeHeAc3J7a2pyXVxkVlNZT0xRVVBWtLK0wL/Cj46Un56kkZCYk5GafnyHbmx2V1ZfVlVdfX2Fg4KMhIOLjIuTnJqioaCmgYCJeHeAg4KLj46WjIqTd3V/i4qRkI+WiIePhIOLe3qCaGdwVlNaU09USURKU05U4ODg9/f32djatLO3lJOYhoWNfHqGaGdyUE5XR0RLd3aBeXiEfHuGgH+Ji4qSlpWdm5qhfn2FmJeei4qTkpGYoJ+lmJaej46WlpWcf36FY2JqVVNaVlFXR0NISENJZ2Vp/v79/v7+/v7+/Pz8+/v75OTlo6KnUE5XPjtBRUJJcG95cG56bmx5cW98eHaAbm12amlyaWhwamlxgH+Hb213dHN7dXN8amlxZ2ZuXl1lUU9VTkpQUU1TQT1ASENJWVhe+fn5/v7+/v7+/Pz8/Pz8/Pz7ycnJLiwyMS4yRUJJenmBdnV9bGt0Y2JsW1ljVFJaTktSS0dOS0dOTktRT0tTT01UT01UT01TTElQRkJJRkJHbGhtj4yQbmpub2xwsLCx/v7+/v7+/v7+/f39/Pz8/Pz89vb1PTo/MCwxS0pSfn2GfXyEdXV8amlxXFphUU5VUExTUlBXWlZfYF1nY2JrY2JrYF9nV1RbS0dMRkFHWldb9PTz/Pz8/Pz8/Pz8/Pz8/f39/v7+/v7+/f39/Pz8/P36/P35iYiJLywyWVdhgH+If32GfHyEfHyDeXmBeHd/d3Z/d3aAdXN/cG57bmx4bmx2bGtzY2JpUk9VUU1ShIKF+/v5/Pz8+/v7+/v7+/v7/Pz8/v7+/f39/Pz8/Pz8/Pz7/Pz74eHgNjM4Z2Vxf32KfnyJenmFd3WAeXeCe3qEe3uDeXiBcXB5aml1amh1a2l1a2lzXFpjUExRUk5TpKOl/Pz8+/v7+vr6+vr6+/v7/Pz8/v7+/v7+/f39/Pz8/Pz7/Pz7/Pz6fXx/bm15fXuIe3mGeniFeXiEeHaBdnV+c3F7bWx0Y2JqYWBpZGNsZWNtYWBoUU5VTklPU09U29vc/Pz8+/v7+/v7+vr6+vr6+/v7/v7+/v7+/f39/P38/Pz8/P36/Pz7z8/QbGt3eniFeniFeHaDdnSBdHJ/cW97bmx3a2l0aGdxaGZxaWdyZmRuV1VdSURKTEhNVFFW+/v7/Pz8+/v7+vr6+vr6+vr6+/v7/v7+/v7+/v7+/f78/Pz8/Pz7/P36/Pz7gH6JeXeEeHaDeniFeXeEeHaDdnSBd3WBd3WBcG57Z2VwY2JrX15mUk9XTEdNTklPdXJ2+fn5/Pz8+/v7+vr6+vr6+vr6+/v7/v7+/v7+/v7+/f78/Pz8/Pz8/Pz7/P36sbC2eXeEeniFh4WQlZScmpmhc3F+c3F+cXB7ZWNtX15mYmFpW1piUU5VSUVLTUlObGpt+vr6+/v7+vr6+vr6+vr6+vr6+/v7/v7+/v7+/v7+/f78/Pz8/Pz8/Pz8/Pz80dDUfXuIeniFh4WQmJefkI+Xc3F+cG57a2l1YWBpXFtkWllhV1ZdTk1UTUhOTEhOc3J1+/v7+/v7+/v6+vr6+vv6+/v6+/v7/v7+/f38/f39/P35/Pz7/Pz7/Pz8/Pz83t3fe3mGfHqHfXuIl5aek5KbcW98cW98b216aWdzY2JsXVxlWVhgUlBXTElOT0pQfXt//Pz6/Pz7+vr6+vr6+/v6+vr6+/v7/v7+/v7+/v7+/f79/f37/P36/Pz8/Pz84+PkeXeEfXuIe3mGnJujc3F+cW98b216bWt4ZmRvXVxkV1ZeVlVdT0xTSkZMUEtRbGpt/Pz6+/z7+/v7+vr6+vr6+/v7/Pz8/v7+/v7+/f39/f39/f39/f39/v77/f3819bZfXuIeniFfHqHhYSOcW98bWt4bGp3aWd0YF5qXVxkVlVdUlFZT0tSSkZMTEhOUU5T6Ojo/Pz8/Pz7+vr6+vr6+/v7/Pz8/v7+/v7+/f38/Pz7/f38/v79/v78/v/89vb1fXyGfHqFeniDeHaCcG57bGp3a2l2Z2VyX15pW1piWVhgVFFZS0dOSkZMS0dNTEdNl5aY/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/v7+/v7+/Pz8/Pz7/f38/v7+/v7+/v7+39/ff36HgH+HfHqEc3F9bmx3bGt0bm13bGp3a2l1aWhzY2JsXFtlVFJaTkxTTUlPTUlPcG5y/Pz6/Pz8/Pz8/Pz8/Pz8/Pz8/v7+/v7+/Pz8/Pz8/Pz8/P38/Pz8/f376OjoqKitg4KKe3qGdXOAcW98bGt1aGZvZ2ZvZGNsXFtkUE5WSEVMR0JISERKSERKTEhOkZCS/Pz6+/v7/Pz8/Pz8+/v7/Pz8/v7+/P38/Pz8/Pz8/Pz8/Pz8/Pz8/f39/v7+/v799fX00tHUsrG3lZOcf32JdnSAcnB9bGp2Y2FsWFdgV1VeX15lfXyBnp2h0dHS/Pz6/Pz7/Pz8/Pz8/Pz8/Pz8/Pz8/v7+/P37/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/f78/v7+/v7+/v7+/v7+/v78/f789vb26+vr5OTl39/g4uLh7+/u/P37/Pz8/P36/Pz8/Pz8/Pz8/Pz7/Pz8/Pz8/Pz8/Pz8/v7+/P37/Pz8/Pz8/Pz8/Pz8/P37/Pz8/Pz7/v79/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz6/P36/Pz8/f39/v7+"]];
+async function fillVisualReference(record) {
+  if (record.visualFeatures !== undefined && record.visualPrompt !== undefined) return false;
+  const image = record.image || (!record.visualImageMigrated && record.style);
+  if (!image) return false;
+  const sample = await imageSignature(image,true);
+  if (!sample || (record.image || (!record.visualImageMigrated && record.style)) !== image) return false;
+  const scores = visualReferences.map(([code,features,prompt,signature]) => ({
+    code,features,prompt,score:comparePattern(sample,Uint8Array.from(atob(signature),value => value.charCodeAt(0)))
+  })).sort((a,b) => a.score-b.score);
+  const best = scores[0];
+  if (best.score > 17 || scores[1].score - best.score < 2) return false;
+  record.visualFeatures ??= best.features;
+  record.visualPrompt ??= best.prompt;
+  return true;
+}
+async function fillExistingVisuals() {
+  let changed = false;
+  for (const month of Object.values(state.months)) {
+    for (const record of month.visual || []) if (await fillVisualReference(record)) changed = true;
+  }
+  return changed;
+}
+function visualContent(record) {
+  if (!record.visualImageMigrated) {
+    record.image ||= record.style || null;
+    record.visualImageMigrated = true;
+  }
+  const layout = node('div','visual-content');
+  layout.append(mediaSlot(record,'image','图片'));
+  const notes = node('div','visual-notes');
+  for (const [field,labelText] of [['visualFeatures','视觉特点'],['visualPrompt','AI 指令']]) {
+    const value = record[field] || '';
+    if (editing) {
+      const label = node('label','visual-features',labelText);
+      const input = node('textarea');
+      input.placeholder = '填写' + labelText;
+      input.value = value;
+      input.oninput = () => { record[field] = input.value; save(); };
+      label.append(input);
+      notes.append(label);
+    } else if (value.trim()) {
+      const section = node('section','visual-features');
+      section.append(node('h3','',labelText),node('p','',value));
+      notes.append(section);
+    }
+    if (field === 'visualPrompt' && (editing || value.trim())) {
+      const copy = button('复制 AI 指令','button',async () => {
+        const prompt = record.visualPrompt?.trim();
+        if (!prompt) { status('请先填写 AI 指令。',true); return; }
+        try {
+          await navigator.clipboard.writeText(prompt);
+          status('已复制 AI 指令。');
+        } catch {
+          status('浏览器未开放剪贴板权限，请选中文字后按 Ctrl+C / ⌘C。',true);
+        }
+      });
+      notes.append(copy);
+    }
+  }
+  if (notes.childElementCount) layout.append(notes);
+  return layout;
+}
+function renderRecords() {
+  const list = records();
+  const pages = Math.max(1,Math.ceil(list.length / pageSize));
+  pageIndex = Math.min(pageIndex,pages - 1);
+  const offset = pageIndex * pageSize;
+  const pager = el('records-pages');
+  pager.hidden = pages < 2;
+  if (pages > 1) {
+    const turn = delta => {
+      pageIndex += delta;
+      renderRecords();
+      pager.scrollIntoView({block:'nearest'});
+      pager.querySelector(delta < 0 ? 'button:first-child:not(:disabled)' : 'button:last-child:not(:disabled)')?.focus();
+    };
+    const previous = button('上一页','button',() => turn(-1));
+    const next = button('下一页','button',() => turn(1));
+    previous.disabled = pageIndex === 0;
+    next.disabled = pageIndex === pages - 1;
+    pager.replaceChildren(previous,node('span','','第 ' + (pageIndex + 1) + ' / ' + pages + ' 页 · 共 ' + list.length + ' 条'),next);
+  }
+  const cards = list.slice(offset,offset + pageSize).map((record,pageOffset) => {
+    const index = offset + pageOffset;
+    const card = node('article','card');
+    if (editing) {
+      const head = node('div','card-head');
+      const input = node('input','title');
+      input.placeholder = '资料标题（选填）';
+      input.setAttribute('aria-label','资料标题');
+      input.value = record.title || '';
+      input.oninput = () => { record.title = input.value; save(); };
+      head.append(input,button('删除资料','link-button',() => {
+        if (!confirm('删除这条资料及其图片？')) return;
+        list.splice(index,1); save(); renderRecords();
+      }));
+      card.append(head);
+    } else if (record.title) card.append(node('h2','',record.title));
+    const media = node('div','media');
+    if (state.topic === 'fit') {
+      const styles = record.styles ||= [record.style || null];
+      media.classList.add('fit-media');
+      const styleSlot = index => mediaSlot(record,index,'款式' + (index + 1));
+      styles.forEach((asset,index) => {
+        if (asset?.src) media.append(styleSlot(index));
+      });
+      card.append(media);
+      let emptySlot;
+      if (editing) card.append(button('＋ 添加款式图片','button fit-image-add',() => {
+        if (!emptySlot?.isConnected) {
+          const free = styles.findIndex(asset => !asset?.src);
+          const index = free < 0 ? styles.length : free;
+          emptySlot = styleSlot(index);
+          const following = Array.from(media.children).find(slot => Number(slot.dataset.styleIndex) > index);
+          media.insertBefore(emptySlot,following || null);
+        }
+        emptySlot.querySelector('.paste-target')?.focus();
+      }));
+    } else if (state.topic === 'visual') {
+      card.append(visualContent(record));
+    } else {
+      media.append(mediaSlot(record,'image','图片'),mediaSlot(record,'style','款式'));
+    }
+    if (state.topic === 'pattern') {
+      const content = node('div','pattern-content');
+      content.append(media,patternDirection(record));
+      card.append(content);
+    } else if (state.topic !== 'fit' && state.topic !== 'visual') card.append(media);
+    if (state.topic === 'fit') card.append(fitDetails(record));
+    if (editing) {
+      const description = node('textarea','description');
+      description.placeholder = '填写说明';
+      description.setAttribute('aria-label','说明');
+      description.value = record.description || '';
+      description.oninput = () => { record.description = description.value; save(); };
+      card.append(description);
+    } else if (record.description) card.append(node('p','note',record.description));
+    return card;
+  });
+  el('entries').replaceChildren(...(cards.length ? cards : [node('div','empty','暂无月度分享资料。')]));
+}
+function render() {
+  el('months').replaceChildren(...Object.keys(state.months).sort().map(month => {
+    const details = node('details','month');
+    details.open = month === state.month;
+    details.append(node('summary','',monthName(month)));
+    for (const [topic,label] of Object.entries(topics)) {
+      const link = button(label,'',() => { state.month = month; state.topic = topic; pageIndex = 0; save(); render(); });
+      if (details.open && topic === state.topic) link.setAttribute('aria-current','page');
+      details.append(link);
+    }
+    return details;
+  }));
+  el('month-label').textContent = monthName(state.month);
+  el('heading').textContent = topics[state.topic];
+  el('crumb').textContent = '每月分享 / ' + monthName(state.month) + ' / ' + topics[state.topic];
+  el('month-form').hidden = !editing;
+  el('edit-actions').hidden = !editing;
+  el('batch').textContent = state.topic === 'fit' ? '批量上传款式' : '批量上传图片';
+  el('toggle').hidden = el('export-open').hidden = reader;
+  el('toggle').textContent = editing ? '浏览预览' : '返回编辑';
+  el('footer').textContent = '服装开发参考站 / 每月分享' + (reader ? ' / 商家浏览版' : '');
+  renderRecords();
+}
+el('month-form').onsubmit = event => {
+  event.preventDefault();
+  const input = el('new-month');
+  if (!validMonth(input.value)) { status('请选择 2026 年 11 月或之后的月份。',true); return; }
+  state.months[input.value] ||= {};
+  state.month = input.value;
+  pageIndex = 0;
+  input.value = '';
+  save();
+  render();
+};
+function newRecord(image = null) {
+  return {title:'',description:'',image,style:null,fitStyleMigrated:true};
+}
+function addRecords(count) {
+  const list = records();
+  const first = list.length;
+  list.push(...Array.from({length:count},() => newRecord()));
+  pageIndex = Math.floor(first / pageSize);
+  save();
+  renderRecords();
+  el('entries').children[first % pageSize].querySelector('input').focus();
+}
+el('add').onclick = () => addRecords(1);
+el('add-ten').onclick = () => addRecords(10);
+el('batch').onclick = () => el('batch-files').click();
+el('batch-files').onchange = async event => {
+  const files = Array.from(event.target.files);
+  event.target.value = '';
+  if (!files.length) return;
+  if (files.length > 10 || files.some(file => !/^image\/(png|jpeg|webp|gif)$/.test(file.type))) {
+    status('每次请选择最多 10 张 PNG、JPEG、WebP 或 GIF 图片。',true);
+    return;
+  }
+  const list = records();
+  const isFit = state.topic === 'fit';
+  const isPattern = state.topic === 'pattern';
+  const isVisual = state.topic === 'visual';
+  const batch = el('batch');
+  batch.disabled = true;
+  uploads++;
+  el('export-editor').disabled = el('export-reader').disabled = true;
+  try {
+    const images = [];
+    for (const file of files) images.push({src:await readImage(file),name:file.name});
+    const additions = images.map(image => isFit
+      ? {...newRecord(),style:image,fitStyleMigrated:true}
+      : newRecord(image));
+    if (isPattern) await Promise.all(additions.map(identifyPattern));
+    if (isVisual) for (const record of additions) await fillVisualReference(record);
+    const first = list.length;
+    list.push(...additions);
+    save();
+    if (list === records()) { pageIndex = Math.floor(first / pageSize); renderRecords(); }
+  } catch {
+    status('批量读取失败，请重新选择图片。',true);
+  } finally {
+    batch.disabled = false;
+    uploads--;
+    el('export-editor').disabled = el('export-reader').disabled = uploads > 0;
+  }
+};
+el('toggle').onclick = () => {
+  editing = !editing;
+  render();
+};
+el('contact-open').onclick = event => {
+  event.preventDefault();
+  el('contact-dialog').showModal();
+};
+el('export-open').onclick = () => {
+  const panel = el('export-panel');
+  panel.hidden = !panel.hidden;
+  if (!panel.hidden) panel.scrollIntoView({block:'nearest',behavior:'smooth'});
+};
+function download(mode) {
+  if (uploads) return;
+  const clone = template.cloneNode(true);
+  clone.querySelector('#pattern-catalog').textContent = mode === 'reader' ? '[]' : el('pattern-catalog').textContent;
+  const id = globalThis.crypto?.randomUUID?.() || String(Date.now());
+  const data = JSON.stringify({...state,id,mode}).replace(/</g,'\\u003c');
+  const html = clone.outerHTML;
+  const split = html.indexOf(exportMarker);
+  const before = html.slice(0,split);
+  const after = html.slice(split + exportMarker.length);
+  const url = URL.createObjectURL(new Blob(['<!doctype html>\n',before,data,after],{type:'text/html;charset=utf-8'}));
+  const link = node('a');
+  link.href = url;
+  link.download = mode === 'reader' ? 'monthly-share-browse.html' : 'monthly-share-editable.html';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),10000);
+}
+el('export-reader').onclick = () => download('reader');
+el('export-editor').onclick = () => download('editor');
+(async () => {
+  state = migrate(reader ? embedded : (await readDraft()) || embedded);
+  const entryTopic = new URLSearchParams(location.search).get('topic');
+  if (reader && Object.hasOwn(topics,entryTopic)) state.topic = entryTopic;
+  if (!reader) {
+    const fabricsAdded = await addNovemberFabric();
+    el('fabric-seed').textContent = '[]';
+    const patternsFilled = await fillExistingPatterns();
+    const visualsFilled = await fillExistingVisuals();
+    if (fabricsAdded || patternsFilled || visualsFilled) save();
+  }
+  render();
+})();
+</script></body></html>
