@@ -28,6 +28,33 @@ dialog{border:0;border-radius:12px;padding:12px;background:#fff;max-width:94vw;m
     <a href="./#visual" style="color:inherit">大码T恤 &amp; POLO 视觉分享</a>
     <a href="./#fabrics" style="color:inherit">图案分类 · 面料与开发参考库</a>
   </nav>
+  <style>
+    aside nav[aria-label="资料导航"] { display:block !important; margin-top:16px !important; }
+    aside nav[aria-label="资料导航"] a { display:block; margin:8px 0; padding:17px 16px; border-radius:9px; color:#6b796a !important; text-decoration:none; }
+    aside nav[aria-label="资料导航"] a:hover, aside nav[aria-label="资料导航"] a[aria-current] { background:#dce3d3; color:#263c2e !important; }
+    aside nav[aria-label="资料导航"] small { display:block; padding-left:26px; font-size:12px; }
+    aside .sidebar-title { margin-top:16px; }
+  </style>
+  <script>
+    {
+      const mainNav = document.querySelector('aside nav[aria-label="资料导航"]');
+      const labels = ['⌂　首页总览', '◷　节日开发参考', '▧　视觉分享', '▦　图案分类'];
+      const subtitles = {2:'大码T恤&POLO', 3:'图案 · 编码 · 分类'};
+      Array.from(mainNav.querySelectorAll('a')).forEach((link, index) => {
+        link.textContent = labels[index];
+        if (subtitles[index]) {
+          const subtitle = document.createElement('small');
+          subtitle.textContent = subtitles[index];
+          link.append(subtitle);
+        }
+      });
+      const monthlyLink = document.createElement('a');
+      monthlyLink.href = 'monthly-share.html';
+      monthlyLink.textContent = '▤　每月分享';
+      monthlyLink.setAttribute('aria-current', 'page');
+      mainNav.append(monthlyLink);
+    }
+  </script>
 <div class="sidebar-title">每月分享</div>
   <nav id="months" aria-label="月份与分享分类"></nav>
   <form id="month-form" class="add-month"><input aria-label="新增月份" id="new-month" type="month" min="2026-11" required=""><button class="button">新增月份</button></form>
